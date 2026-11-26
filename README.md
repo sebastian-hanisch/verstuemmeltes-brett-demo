@@ -1,7 +1,6 @@
 # Was die Suche nicht sieht: das verstümmelte Schachbrett – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-verstuemmeltes-brett-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-verstuemmeltes-brett-demo.streamlit.app/)**
 
 Konzept-Demo der Reihe „Exakte Überdeckung und Dancing Links“ für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Sie ist der Kontrast zur [ueberdeckung-merken-demo](https://github.com/sebastian-hanisch/ueberdeckung-merken-demo): Merken spart dort Arbeit, die sonst doppelt anfällt. Hier senkt Merken die Knotenzahl ebenfalls deutlich, die Zahl der gemerkten Zustände wächst aber bis zur größten gemessenen Brettgröße (14×14) weiter. Die Auflösung ist ein anderes Argument, das Algorithmus X selbst nicht hat.
 
