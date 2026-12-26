@@ -313,7 +313,7 @@ def test_zusammenhaengende_graphen_zahlen(readme):
 # ------------------------------------------------------------------------------------------------------------ Texte
 
 def test_literaturteil_ohne_aussage_ueber_jede_item_wahl(readme):
-    says(readme, "Für Resolution, die Grundlage heutiger SAT-Löser ohne stärkere Schlussweisen, ist ein exponentieller "
+    says(readme, "Für Resolution, die Grundlage vieler SAT-Löser, ist ein exponentieller "
          "Aufwand bewiesen (2^Ω(n), Dantchev und Riis)", "Eine Aussage über jede Item-Wahl von Algorithmus X wird hier "
          "nicht getroffen", "Satz 2.1")
     assert "Junttila" not in readme

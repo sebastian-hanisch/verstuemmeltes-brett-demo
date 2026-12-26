@@ -83,7 +83,7 @@ Auf diesen kleinen Brettern ist die Standardregel zum Teil weit vom Besten entfe
 
 * **Farbargument:** y = +1 auf der häufigeren Farbe, −1 auf der anderen. Jede Dominolage hat die Summe 0, die Summe aller y ist die Differenz der Farbzahlen. Am verstümmelten Brett ist sie 2, also hat schon A x = 1, x ≥ 0 keine Lösung.
 * **Hall-Menge:** Das Matching liefert eine Menge S mit |S| = |N(S)| + 1: beim verstümmelten Brett 7 gegen 6, 17 gegen 16, 31 gegen 30 (n = 4, 6, 8; bei n = 10, 12, 14 ebenso mit 49/48, 71/70, 97/96). y = +1 auf S, −1 auf N(S) hat je Lage eine Summe 0 oder −1 und die Gesamtsumme 1.
-* Beide Prüfungen sind rein ganzzahlig (`test_graph.py`); die LP meldet auf allen sechs Brettern „unzulässig“. Auf bipartiten Graphen ist die LP genau dann zulässig, wenn es eine Pflasterung gibt, und jede Ecke ist ganzzahlig (Lehrbuchsatz; auf 150 Zufallsbrettern gegen die Aufzählung aller Teilmengen geprüft, `test_oracle_verstuemmeltes_brett.py`).
+* Beide Prüfungen sind rein ganzzahlig (`test_graph.py`); die LP meldet auf allen sechs Brettern „unzulässig“. Auf bipartiten Graphen ist die LP genau dann zulässig, wenn es eine Pflasterung gibt, und jede Ecke ist ganzzahlig ([Schrijver](https://homepages.cwi.nl/~lex/files/dict.pdf), Sätze 3.7 und 8.3; auf 150 Zufallsbrettern gegen die Aufzählung aller Teilmengen geprüft, `test_oracle_verstuemmeltes_brett.py`).
 
 ### Zwei Bretter mit Flur: ausgeglichene Farben, trotzdem unlösbar
 
@@ -147,13 +147,13 @@ Ohne bipartite Struktur kann die LP zulässig sein, obwohl es keine Überdeckung
 | zwei Dreiecke mit Brücke | 6 | 1 | zulässig | 4 |
 | drei Dreiecke an einer Mitte | 10 | 0 | zulässig (z. B. Mitte je 1/3, im Dreieck 1/3, 1/3, 2/3) | 5 |
 
-* Bei den drei Dreiecken an einer Mitte gibt es keine Überdeckung, weil ohne die Mitte drei Teile mit ungerader Eckenzahl bleiben und die Mitte nur einen bedienen kann (Satz von Tutte). Die Suche braucht hier 5 Knoten: **eine Lücke der LP heißt nicht, dass die Suche schwer ist.**
+* Bei den drei Dreiecken an einer Mitte gibt es keine Überdeckung, weil ohne die Mitte drei Teile mit ungerader Eckenzahl bleiben und die Mitte nur einen bedienen kann (Satz von Tutte; [Schrijver](https://homepages.cwi.nl/~lex/files/dict.pdf), Korollar 5.1a). Die Suche braucht hier 5 Knoten: **eine Lücke der LP heißt nicht, dass die Suche schwer ist.**
 * Die App zeigt an den Kanten eine von Hand gerechnete LP-Lösung; welche Ecke HiGHS liefert, kann von der Version abhängen, geprüft wird nur ihre Klasse bei den Fällen ohne ganze Lösung (dort ist jede Ecke halbzahlig).
 * Unter allen zusammenhängenden Graphen mit 4 und mit 6 Ecken (38 bzw. 26 704 beschriftete Graphen) gibt es keinen, bei dem die LP zulässig ist, aber keine Überdeckung existiert (geprüft ohne LP über den bipartiten Doppelgraphen, `test_oracle_verstuemmeltes_brett.py`). Graphen mit 8 Ecken sind nicht aufgezählt.
 
 ### Was in der Literatur bewiesen ist (nicht hier gemessen)
 
-Für Resolution, die Grundlage heutiger SAT-Löser ohne stärkere Schlussweisen, ist ein exponentieller Aufwand bewiesen (2^Ω(n), Dantchev und Riis). Gemeint ist das 2n×2n-Brett ohne zwei gegenüberliegende Ecken; zitiert nach Dantchevs Dissertation (BRICS DS-02-2, 2002, Satz 2.1). Dort heißt es auch, Alekhnovich habe unabhängig die schwächere Fassung mit √n im Exponenten bewiesen (dessen Aufsatz ist nicht gelesen). Heule, Kiesl und Biere („Clausal Proofs of Mutilated Chessboards“) berichten, dass heutige SAT-Löser an großen Brettern dieser Familie scheitern (exponentielle Laufzeit), stärkere Beweissysteme aber kurze Beweise haben. Eine Aussage über **jede** Item-Wahl von Algorithmus X wird hier nicht getroffen, und die gemessenen Zahlen belegen keine Wachstumsrate.
+Für Resolution, die Grundlage vieler SAT-Löser, ist ein exponentieller Aufwand bewiesen (2^Ω(n), Dantchev und Riis). Gemeint ist das 2n×2n-Brett ohne zwei gegenüberliegende Ecken; zitiert nach Dantchevs Dissertation (BRICS DS-02-2, 2002, Satz 2.1). Heule, Kiesl und Biere ([Clausal Proofs of Mutilated Chessboards](https://www.cs.cmu.edu/~mheule/publications/mchess.pdf)) berichten, dass heutige SAT-Löser an großen Brettern dieser Familie scheitern (exponentielle Laufzeit), stärkere Beweissysteme aber kurze Beweise haben. Eine Aussage über **jede** Item-Wahl von Algorithmus X wird hier nicht getroffen, und die gemessenen Zahlen belegen keine Wachstumsrate.
 
 ## Ehrliche Grenzen
 

@@ -349,8 +349,8 @@ st.caption((f"Vorgerechnet: {', '.join(precomputed)}. " if precomputed else "")
              "Über andere Löser oder stärkere Schlussweisen sagt das nichts. Unter keinem gemerkten Zustand liegt hier "
              "eine Pflasterung (alle zählen 0).")
 st.info(
-    "**Was bewiesen ist (nicht hier gemessen):** Für Resolution, die Grundlage heutiger SAT-Löser ohne stärkere "
-    "Schlussweisen, ist ein exponentieller Aufwand bewiesen (2^Ω(n), Dantchev und Riis). Gemeint ist das 2n×2n-Brett ohne "
+    "**Was bewiesen ist (nicht hier gemessen):** Für Resolution, die Grundlage vieler SAT-Löser, "
+    "ist ein exponentieller Aufwand bewiesen (2^Ω(n), Dantchev und Riis). Gemeint ist das 2n×2n-Brett ohne "
     "zwei gegenüberliegende Ecken; zitiert nach Dantchevs Dissertation (2002), Satz 2.1. Heule, Kiesl und Biere berichten, "
     "dass heutige SAT-Löser an großen Brettern dieser Familie scheitern (exponentielle Laufzeit), stärkere "
     "Beweissysteme aber kurze Beweise haben. Eine Aussage über jede Item-Wahl von Algorithmus X wird hier nicht "
@@ -548,18 +548,6 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Modell.** Gegeben ein Brett mit Feldern $v$ und Dominolagen $o = 1, \dots, m$; gesucht eine Auswahl von Lagen, die
-jedes Feld genau einmal deckt. Als 0/1-Matrix (OR-Schreibweise: Felder sind Zeilen, Lagen Spalten):
-
-| Symbol | Bedeutung |
-|---|---|
-| $A$ | 0/1-Matrix, $a_{vo} = 1$, wenn die Lage $o$ das Feld $v$ deckt; jede Spalte hat zwei Einsen |
-| $a_o$ | Spalte der Lage $o$ |
-| $x_o$ | 1, wenn die Lage $o$ gewählt ist |
-| $S, N(S)$ | Menge von Feldern einer Farbe und alle ihre Nachbarfelder |
-| $y_v$ | Gewicht eines Feldes |
-| $\mathbf 1$ | Vektor aus lauter Einsen |
-
 **Modell** (vollständig; die Suche selbst beschreibt die Demo zu Algorithmus X):
 """
     )
@@ -585,17 +573,17 @@ Dann hat jede Lage die Summe 0:
     st.markdown(
         r"""
 Umgekehrt ist die LP eines **bipartiten** Graphen genau dann zulässig, wenn es ein perfektes Matching gibt: die
-Inzidenzmatrix ist dort total unimodular, jede Ecke ganzzahlig (Lehrbuchsatz). Auf nicht bipartiten Graphen gilt das nicht
+Inzidenzmatrix ist dort total unimodular, jede Ecke ganzzahlig (Schrijver, Sätze 3.7 und 8.3). Auf nicht bipartiten Graphen gilt das nicht
 (Experiment 6).
 
 **Untere Schranke.** Für Resolution ist die Größe jedes Widerlegungsbeweises für das $2n \times 2n$-Brett ohne zwei
 gegenüberliegende Ecken $2^{\Omega(n)}$ (Dantchev und Riis, FOCS 2001; hier nach Dantchevs Dissertation, BRICS DS-02-2,
-2002, Satz 2.1). Laut Dantchev hat Alekhnovich unabhängig die schwächere Fassung mit $\sqrt n$ im Exponenten bewiesen
-(dessen Aufsatz nicht gelesen).
+2002, Satz 2.1).
 
 **Literatur.** D. E. Knuth, „Dancing Links“, 2000, [arXiv:cs/0011047](https://arxiv.org/abs/cs/0011047). S. Dantchev,
 Dissertation, [BRICS DS-02-2](https://www.brics.dk/DS/02/2/BRICS-DS-02-2.pdf), 2002. M. Heule, B. Kiesl, A. Biere,
-„Clausal Proofs of Mutilated Chessboards“.
+[Clausal Proofs of Mutilated Chessboards](https://www.cs.cmu.edu/~mheule/publications/mchess.pdf). A. Schrijver,
+[A Course in Combinatorial Optimization](https://homepages.cwi.nl/~lex/files/dict.pdf), 2017 (Sätze 3.7 und 8.3, Korollar 5.1a).
 """
     )
 
